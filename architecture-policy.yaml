@@ -2755,3 +2755,11 @@ exceptions:
     paths:
       - packages/ui/src/settings/chatop/ChatopProviderPanel.tsx
     reason: 察元模型设置面板（chayuan-harness docs/zcode-model-settings-plan.md Q17 同日 adopt 登记）随 adopt 收编的 3 条承重 exhaustive-deps disable：selectedState 窄依赖 memo 是 React #185 无限更新环的真机根治（a717d0b6），另两条是表单重建/Key 回显 effect 刻意收窄的依赖（改宽会重引入环或重复拉凭据）；重构依赖结构风险大于豁免成本。
+  - id: chayuan-web-remote-relogin-gate-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [packages/ui/src/WebRemoteReloginGate.tsx]
+    reason: 察元登录页重制（f5216cac）新增的单文件组件：远控会话过期后的重登门（微信扫码 returnTo 剥 qr/embed），仅被 Web 远控登录流引用；packages/ui/src 根为存量未受管目录，单文件收编需接管整个根不在补丁链范围内，不新增 owner 或模块边界。
+  - id: chayuan-clipboard-util-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [packages/ui/src/lib/clipboard.ts]
+    reason: 察元定制的剪贴板写入工具（c5862fb9）：writeClipboardText 内含 execCommand 后备，根治内嵌 webview guest 中 navigator.clipboard.writeText 静默 NotAllowedError（真机实锤）；packages/ui/src/lib 为存量未受管目录，单文件豁免与上游 linux-window-transform-state 同型，不新增模块边界。
